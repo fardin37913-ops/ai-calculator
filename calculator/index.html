@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ultimate calculator</title>
+<style>
+:root{
+  --bg:#0f172a;--card:#020617;--btn:#1e293b;
+  --text:#e5e7eb;--accent:#38bdf8
+}
+.light{
+  --bg:#f1f5f9;--card:#fff;--btn:#e2e8f0;
+  --text:#020617;--accent:#2563eb
+}
+*{box-sizing:border-box;font-family:Segoe UI}
+body{
+  margin:0;height:100vh;background:var(--bg);
+  display:flex;justify-content:center;align-items:center
+}
+.wrapper{display:flex;gap:15px}
+.calculator{
+  background:var(--card);width:360px;
+  padding:20px;border-radius:18px;
+  box-shadow:0 20px 50px rgba(0,0,0,.4)
+}
+.header{
+  display:flex;justify-content:space-between;
+  color:var(--text);margin-bottom:10px
+}
+.display{
+  background:black;color:#0f0;
+  border-radius:10px;padding:10px;
+  text-align:right;margin-bottom:10px
+}
+.display small{opacity:.6}
+.display h2{margin:0;word-wrap:break-word}
+.buttons{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:8px
+}
+button{
+  padding:14px;border:none;border-radius:10px;
+  background:var(--btn);color:var(--text);
+  cursor:pointer;font-size:14px
+}
+button:hover{transform:scale(1.05)}
+.op{color:var(--accent)}
+.equal{background:var(--accent);color:#fff;grid-column:span 2}
+.clear{color:#ef4444}
+.history{
+  background:var(--card);width:200px;
+  border-radius:18px;padding:10px;
+  color:var(--text);overflow:auto
+}
+.history h4{text-align:center;margin:5px 0}
+.history p{font-size:13px;opacity:.8}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <div class="calculator">
+    <div class="header">
+      <span>Ultimate Calculator</span>
+      <span style="cursor:pointer;color:var(--accent)" onclick="toggleTheme()">☀ / 🌙</span>
+    </div>
+
+    <div class="display">
+      <small id="preview"></small>
+      <h2 id="screen">0</h2>
+    </div>
+
+    <div class="buttons">
+      <button class="clear" onclick="clearAll()">AC</button>
+      <button onclick="del()">DEL</button>
+      <button onclick="press('Math.PI')">π</button>
+      <button onclick="press('**')">xʸ</button>
+      <button class="op" onclick="press('/')">÷</button>
+
+      <button onclick="press('7')">7</button>
+      <button onclick="press('8')">8</button>
+      <button onclick="press('9')">9</button>
+      <button onclick="press('*')">×</button>
+      <button onclick="sqrt()">√</button>
+
+      <button onclick="press('4')">4</button>
+      <button onclick="press('5')">5</button>
+      <button onclick="press('6')">6</button>
+      <button onclick="press('-')">−</button>
+      <button onclick="sin()">sin</button>
+
+      <button onclick="press('1')">1</button>
+      <button onclick="press('2')">2</button>
+      <button onclick="press('3')">3</button>
+      <button onclick="press('+')">+</button>
+      <button onclick="cos()">cos</button>
+
+      <button onclick="press('0')">0</button>
+      <button onclick="press('.')">.</button>
+      <button onclick="press('%')">%</button>
+      <button class="equal" onclick="calculate()">=</button>
+      <button onclick="tan()">tan</button>
+    </div>
+  </div>
+
+  <div class="history">
+    <h4>History</h4>
+    <div id="log"></div>
+  </div>
+</div>
+
+<script>
+let screen=document.getElementById("screen");
+let preview=document.getElementById("preview");
+let log=document.getElementById("log");
+let expr="";
+
+function press(v){
+  expr+=v;screen.innerText=expr;preview.innerText=expr
+}
+function calculate(){
+  try{
+    let result=eval(expr);
+    log.innerHTML+=`<p>${expr} = ${result}</p>`;
+    expr=result.toString();
+    screen.innerText=expr;
+  }catch{
+    screen.innerText="Error";expr=""
+  }
+}
+function clearAll(){
+  expr="";screen.innerText="0";preview.innerText=""
+}
+function del(){
+  expr=expr.slice(0,-1);
+  screen.innerText=expr||"0"
+}
+function sqrt(){expr=`Math.sqrt(${expr})`;calculate()}
+function sin(){expr=`Math.sin(${expr})`;calculate()}
+function cos(){expr=`Math.cos(${expr})`;calculate()}
+function tan(){expr=`Math.tan(${expr})`;calculate()}
+function toggleTheme(){
+  document.body.classList.toggle("light")
+}
+
+document.addEventListener("keydown",e=>{
+  if("0123456789+-*/.%".includes(e.key))press(e.key);
+  if(e.key==="Enter")calculate();
+  if(e.key==="Backspace")del();
+});
+</script>
+
+</body>
+</html>
